@@ -1,0 +1,86 @@
+/* Custom styles to complement Tailwind CSS */
+
+/* Smooth scrolling for the whole page */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #FDFBF7; /* lady-beige */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #DF98B4; /* lady-darkpink essentially */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #F472B6; /* lady-rose */
+}
+
+/* Hover underline animation for navbar links */
+.hover-underline-animation {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.hover-underline-animation::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #F472B6; /* lady-rose */
+    transition: width 0.3s ease-out;
+}
+
+.hover-underline-animation:hover::after {
+    width: 100%;
+}
+
+/* Product Card Hover Effect */
+.product-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08); /* More subtle shadow */
+}
+
+/* Image zoom effect on hover */
+.product-img-container {
+    overflow: hidden;
+}
+
+.product-img-container img {
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img-container img {
+    transform: scale(1.05);
+}
+
+/* Add to cart button animation */
+.btn-add-cart {
+    transition: all 0.2s ease;
+}
+
+.btn-add-cart:active {
+    transform: scale(0.95);
+}
+
+/* Glassmorphism for mobile menu and other overlays */
+.glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}

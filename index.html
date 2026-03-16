@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lady Fashion - Boutique d'accessoires féminins de luxe et vêtements chic.">
+    <title>Lady Fashion</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (CDN for setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lady-pink': '#FCE7F3',    /* Soft Pink */
+                        'lady-rose': '#F472B6',    /* Deeper Pink for accents */
+                        'lady-beige': '#FDFBF7',   /* Very Light Beige Background */
+                        'lady-gold': '#D4AF37',    /* Gold for elegance */
+                        'lady-dark': '#1C1917',    /* Elegant Black/Dark Gray */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(100%)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-lady-beige text-lady-dark font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center lg:hidden mr-4">
+                    <button id="mobile-menu-btn" class="text-lady-dark hover:text-lady-rose focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+
+                <!-- Logo (Right align visually but kept left/center for mobile flex) -->
+                <div class="flex-shrink-0 flex items-center lg:order-2">
+                    <a href="#" class="flex items-center gap-3 group" onclick="scrollToTop(event)">
+                        <!-- Generated Logo Placeholder -->
+                        <img id="nav-logo" class="h-10 w-auto transition-transform group-hover:scale-105" src="" alt="Lady Fashion Logo">
+                        <span class="font-serif text-2xl font-bold tracking-tight text-lady-dark">Lady Fashion</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu (Left align) -->
+                <nav class="hidden lg:flex lg:space-x-8 lg:order-1 flex-1">
+                    <button onclick="filterCategory('sacs')" class="text-sm font-medium text-gray-700 hover:text-lady-rose transition-colors hover-underline-animation">Sacs féminins</button>
+                    <button onclick="filterCategory('accessoires')" class="text-sm font-medium text-gray-700 hover:text-lady-rose transition-colors hover-underline-animation">Accessoires</button>
+                    <button onclick="filterCategory('souliers')" class="text-sm font-medium text-gray-700 hover:text-lady-rose transition-colors hover-underline-animation">Souliers féminins</button>
+                    <button onclick="filterCategory('pantalons')" class="text-sm font-medium text-gray-700 hover:text-lady-rose transition-colors hover-underline-animation">Pantalons féminins</button>
+                    <button onclick="filterCategory('robes')" class="text-sm font-medium text-gray-700 hover:text-lady-rose transition-colors hover-underline-animation">Robes</button>
+                </nav>
+
+                <!-- Cart Icon -->
+                <div class="flex items-center lg:order-3 ml-auto lg:ml-0">
+                    <button id="cart-toggle" class="relative p-2 text-gray-700 hover:text-lady-rose transition-colors">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span id="cart-badge" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-lady-rose rounded-full opacity-0 transition-opacity">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <button onclick="filterCategory('sacs'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-lady-rose hover:bg-lady-pink/30 rounded-md">Sacs féminins</button>
+                <button onclick="filterCategory('accessoires'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-lady-rose hover:bg-lady-pink/30 rounded-md">Accessoires</button>
+                <button onclick="filterCategory('souliers'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-lady-rose hover:bg-lady-pink/30 rounded-md">Souliers féminins</button>
+                <button onclick="filterCategory('pantalons'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-lady-rose hover:bg-lady-pink/30 rounded-md">Pantalons féminins</button>
+                <button onclick="filterCategory('robes'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-lady-rose hover:bg-lady-pink/30 rounded-md">Robes</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-20">
+        <!-- Hero Section -->
+        <section class="relative bg-lady-pink/50 py-20 lg:py-32 overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
+                <span class="text-lady-rose font-medium tracking-wider uppercase mb-4 opacity-0 animate-[fadeInUp_0.6s_ease-out_0.2s_forwards]">Nouvelle Collection</span>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold text-lady-dark mb-6 tracking-tight opacity-0 animate-[fadeInUp_0.6s_ease-out_0.4s_forwards]">
+                    L'Élégance au <br/><span class="text-lady-gold italic">Féminin</span>
+                </h1>
+                <p class="mt-4 text-xl text-gray-600 max-w-2xl mx-auto mb-10 opacity-0 animate-[fadeInUp_0.6s_ease-out_0.6s_forwards]">
+                    Découvrez notre sélection exclusive de sacs, bijoux, souliers, pantalons et robes conçus pour sublimer votre style.
+                </p>
+                <button onclick="document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})" class="opacity-0 animate-[fadeInUp_0.6s_ease-out_0.8s_forwards] bg-lady-dark text-white px-8 py-4 rounded-full font-medium hover:bg-lady-gold transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Découvrir la boutique
+                </button>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products-section" class="py-16 bg-lady-beige">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-end mb-10 border-b border-gray-200 pb-4">
+                    <h2 id="category-title" class="font-serif text-3xl md:text-4xl font-bold text-lady-dark">Tous nos articles</h2>
+                    <button onclick="filterCategory('all')" class="text-sm text-gray-500 hover:text-lady-rose transition-colors">Voir tout</button>
+                </div>
+                
+                <!-- Products Grid -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Cards will be injected here via JavaScript -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-20">
+                    <i class="fas fa-box-open text-4xl text-gray-300 mb-4"></i>
+                    <p class="text-xl text-gray-500">Aucun produit trouvé pour cette catégorie.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Review Section -->
+        <section class="py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-lady-dark mb-4">Laissez-nous votre avis</h2>
+                    <p class="text-gray-600">Votre opinion compte pour nous. N'hésitez pas à nous envoyer un message.</p>
+                </div>
+                
+                <form id="contact-form" class="space-y-6 bg-lady-pink/20 p-8 rounded-2xl shadow-sm border border-lady-pink/50">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nom complet</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-lady-rose focus:ring-2 focus:ring-lady-rose/20 transition-colors outline-none bg-white">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Adresse Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-lady-rose focus:ring-2 focus:ring-lady-rose/20 transition-colors outline-none bg-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Votre Message</label>
+                        <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-lady-rose focus:ring-2 focus:ring-lady-rose/20 transition-colors outline-none bg-white resize-none"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-lady-dark text-white px-10 py-3 rounded-full font-medium hover:bg-lady-rose transition-colors shadow-md w-full md:w-auto">
+                            Envoyer <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-lady-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center border-b border-gray-800 pb-8 mb-8">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <span class="font-serif text-3xl font-bold tracking-tight text-white mb-2 block">Lady Fashion</span>
+                    <p class="text-gray-400 max-w-sm">La destination mode pour les femmes élégantes et modernes.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="https://www.linkedin.com/in/johannabinja?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-lady-rose transition-colors group">
+                        <i class="fab fa-linkedin-in text-xl group-hover:text-white transition-colors"></i>
+                    </a>
+                    <a href="https://x.com/johannabinja" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-lady-rose transition-colors group">
+                        <i class="fab fa-twitter text-xl group-hover:text-white transition-colors"></i>
+                    </a>
+                    <a href="https://www.instagram.com/johanna_binja?igsh=MTR3ZXpucDRkbDh4OA==" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-lady-rose transition-colors group">
+                        <i class="fab fa-instagram text-xl group-hover:text-white transition-colors"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm">
+                <p>Lady Fashion 2020 — Tous droits réservés</p>
+                <p class="mt-2 text-xs opacity-50">Conçu avec élégance.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar / Slide-out -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cart Header -->
+        <div class="flex justify-between items-center p-6 border-b border-gray-100">
+            <h2 class="font-serif text-2xl font-bold text-lady-dark">Votre Panier</h2>
+            <button id="close-cart" class="text-gray-400 hover:text-lady-rose transition-colors p-2">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items -->
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Cart items will be injected here via JavaScript -->
+            <div id="empty-cart-msg" class="h-full flex flex-col items-center justify-center text-gray-400 space-y-4 hidden">
+                <i class="fas fa-shopping-bag text-5xl opacity-50"></i>
+                <p>Votre panier est vide.</p>
+                <button onclick="document.getElementById('close-cart').click();" class="text-lady-rose underline text-sm hover:text-lady-dark">Continuer vos achats</button>
+            </div>
+        </div>
+        
+        <!-- Cart Footer -->
+        <div class="p-6 border-t border-gray-100 bg-gray-50">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-gray-600 font-medium">Total des achats</span>
+                <span id="cart-total" class="font-bold text-2xl text-lady-dark">0,00 €</span>
+            </div>
+            <button id="checkout-btn" class="w-full bg-lady-dark text-white py-4 rounded-xl font-medium hover:bg-lady-gold transition-colors shadow-lg flex justify-center items-center gap-2">
+                Payer vos courses <i class="fas fa-credit-card"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[80] bg-white border-l-4 border-lady-rose shadow-lg rounded p-4 transform translate-y-[150%] transition-transform duration-300 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-lady-pink flex items-center justify-center text-lady-rose">
+            <i class="fas fa-check"></i>
+        </div>
+        <div>
+            <p id="toast-message" class="text-sm font-medium text-gray-800">Article ajouté au panier</p>
+        </div>
+    </div>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
